@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Keep customer bookings and the service catalogue in Lovable Cloud; public visitors read active services only, and privileged owner actions run in server functions after PIN-session verification.
+- Keep owner session helpers in `src/lib/admin.server.ts`; never expose the PIN session secret or admin client to browser code.
+- Keep booking validation, WhatsApp message builders, and shared domain types in `src/lib/booking.ts` so customer and owner flows use the same rules.
+- Use validated URL search parameters for service categories and owner portal tabs/filters; keep database reads in route loaders and mutations in `useServerFn` plus TanStack Query invalidation.
