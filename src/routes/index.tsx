@@ -238,11 +238,11 @@ function HomePage() {
 
               <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-4 border-t pt-6 sm:grid-cols-4">
                 {[
-                  [BadgeCheck, "6+ Years", "Experience"],
-                  [IndianRupee, "Transparent", "Pricing"],
-                  [Wrench, "All Major", "Brands"],
-                  [Zap, "Same-Day", "Service"],
-                ].map(([Icon, top, bottom]) => (
+                  { icon: BadgeCheck, top: "6+ Years", bottom: "Experience" },
+                  { icon: IndianRupee, top: "Transparent", bottom: "Pricing" },
+                  { icon: Wrench, top: "All Major", bottom: "Brands" },
+                  { icon: Zap, top: "Same-Day", bottom: "Service" },
+                ].map(({ icon: Icon, top, bottom }) => (
                   <div key={`${top}-${bottom}`} className="flex items-center gap-2.5">
                     <Icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
                     <p className="text-xs leading-5 text-muted-foreground">

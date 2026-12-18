@@ -47,7 +47,7 @@ export function SiteHeader() {
           aria-label="Call Om AC Repair and Service at +91 95607 60150"
         >
           <Phone className="size-4" aria-hidden="true" />
-          <span className="hidden xs:inline sm:inline">095607 60150</span>
+          <span className="hidden sm:inline">095607 60150</span>
           <span className="sm:hidden">Call Now</span>
         </a>
       </div>

@@ -96,7 +96,7 @@ export function AdminDashboard() {
       : dashboard.bookings.filter((booking) => booking.status === activeStatus);
 
   const logoutMutation = useMutation({
-    mutationFn: signOut,
+    mutationFn: () => signOut(),
     onSuccess: async () => {
       queryClient.clear();
       await router.invalidate({ sync: true });
@@ -105,10 +105,10 @@ export function AdminDashboard() {
   });
 
   const statusMutation = useMutation({
-    mutationFn: changeStatus,
-    onSuccess: async (_result, variables) => {
+    mutationFn: (variables: { data: { id: string; status: BookingStatus } }) => changeStatus(variables),
+    onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["admin", "dashboard"] });
-      toast.success(`Lead moved to ${variables.data.status}.`);
+      toast.success("Lead status updated.");
     },
     onError: (error) => {
       toast.error(error instanceof Error ? error.message : "Status update failed.");
@@ -117,7 +117,7 @@ export function AdminDashboard() {
   });
 
   const updateServiceMutation = useMutation({
-    mutationFn: saveService,
+    mutationFn: (variables: { data: ServiceSaveInput }) => saveService(variables),
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["admin", "services"] }),
@@ -129,7 +129,7 @@ export function AdminDashboard() {
   });
 
   const createServiceMutation = useMutation({
-    mutationFn: addService,
+    mutationFn: (variables: { data: NewServiceInput }) => addService(variables),
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["admin", "services"] }),
@@ -168,7 +168,7 @@ export function AdminDashboard() {
               className="inline-flex h-10 items-center gap-2 rounded-xl border border-primary-foreground/15 px-3 text-xs font-bold text-primary-foreground/75 hover:bg-primary-foreground/5 disabled:opacity-60"
             >
               {logoutMutation.isPending ? <LoaderCircle className="size-4 animate-spin" /> : <LogOut className="size-4" />}
-              <span className="hidden xs:inline">Sign out</span>
+              <span className="hidden sm:inline">Sign out</span>
             </button>
           </div>
         </div>
