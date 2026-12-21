@@ -212,3 +212,12 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.cinematic-hero-shade {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--navy) 96%, transparent) 0%, color-mix(in oklab, var(--navy) 83%, transparent) 36%, color-mix(in oklab, var(--navy) 25%, transparent) 75%), linear-gradient(0deg, color-mix(in oklab, var(--navy) 70%, transparent), transparent 45%);
+}
+@media (max-width: 639px) {
+  .cinematic-hero-shade {
+    background: linear-gradient(90deg, color-mix(in oklab, var(--navy) 94%, transparent), color-mix(in oklab, var(--navy) 65%, transparent)), linear-gradient(0deg, var(--navy), transparent);
+  }
+}

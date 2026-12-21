@@ -30,6 +30,10 @@ import {
   Zap,
 } from "lucide-react";
 
+import heroImage from "@/assets/om-ac-hero.webp.asset.json";
+import serviceImage from "@/assets/om-ac-service-detail.webp.asset.json";
+import ctaImage from "@/assets/om-ac-cta.webp.asset.json";
+
 import { BookingForm } from "@/components/booking-form";
 import { MobileActionBar, SiteHeader } from "@/components/site-header";
 import {
@@ -204,92 +208,39 @@ function HomePage() {
       <SiteHeader />
 
       <main>
-        <section className="relative isolate overflow-hidden border-b bg-ice">
-          <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
-          <div className="pointer-events-none absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
-          <div className="section-shell grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:py-20">
-            <div>
-              <div className="inline-flex max-w-full items-start gap-2 rounded-full border border-rating/25 bg-rating/10 px-3 py-2 text-[11px] font-extrabold leading-5 text-foreground sm:items-center sm:text-xs">
+        <section className="relative isolate overflow-hidden bg-navy text-primary-foreground">
+          <img src={heroImage.url} alt="AC technician servicing a split air conditioner in a modern home" width={1792} height={1008} fetchPriority="high" className="absolute inset-0 -z-20 size-full object-cover object-[68%_center] sm:object-center" />
+          <div className="cinematic-hero-shade absolute inset-0 -z-10" aria-hidden="true" />
+          <div className="section-shell relative flex min-h-[680px] items-center py-14 sm:min-h-[710px] sm:py-20 lg:min-h-[740px]">
+            <div className="max-w-2xl">
+              <div className="inline-flex max-w-full items-start gap-2 rounded-full border border-rating/30 bg-navy/55 px-3 py-2 text-[11px] font-extrabold leading-5 backdrop-blur-md sm:items-center sm:text-xs">
                 <Star className="mt-0.5 size-4 shrink-0 fill-current text-rating sm:mt-0" aria-hidden="true" />
                 <span>4.8 Rated (706+ Google Reviews) • 15–20 Min Arrival in Palam Vihar</span>
               </div>
-
-              <h1 className="mt-5 max-w-3xl font-display text-[2.15rem] font-extrabold leading-[1.14] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[3.55rem]">
-                AC Not Cooling? Expert Repair at Your Doorstep in <span className="text-primary">Gurugram.</span>
+              <p className="mt-7 text-[11px] font-extrabold uppercase tracking-[0.24em] text-primary-foreground/65">Gurugram’s local cooling experts</p>
+              <h1 className="mt-3 font-display text-[2.3rem] font-extrabold leading-[1.14] tracking-[-0.045em] sm:text-5xl lg:text-[3.65rem]">
+                AC Not Cooling? Expert Repair at Your Doorstep in <span className="text-rating">Gurugram.</span>
               </h1>
-              <p className="mt-5 max-w-2xl text-[15px] leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+              <p className="mt-5 max-w-xl text-[15px] leading-7 text-primary-foreground/75 sm:text-lg sm:leading-8">
                 Split, Window, Cassette and Central AC repair, installation, deep cleaning and gas refilling—handled by experienced local technicians.
               </p>
-
               <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
-                <a
-                  href="#book"
-                  className="inline-flex h-13 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-extrabold text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:-translate-y-0.5 hover:bg-primary/90"
-                >
-                  Book a Technician Now <ArrowRight className="size-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={BUSINESS_PHONE_TEL}
-                  className="inline-flex h-13 items-center justify-center gap-2 rounded-xl border border-primary/25 bg-card px-5 text-sm font-extrabold text-primary shadow-sm transition-colors hover:bg-secondary"
-                >
-                  <Phone className="size-4" aria-hidden="true" /> Call 095607 60150
-                </a>
+                <a href="#book" className="inline-flex h-13 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-extrabold text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:-translate-y-0.5 hover:bg-primary/90">Book a Technician Now <ArrowRight className="size-4" aria-hidden="true" /></a>
+                <a href={BUSINESS_PHONE_TEL} className="inline-flex h-13 items-center justify-center gap-2 rounded-xl border border-primary-foreground/30 bg-primary-foreground/10 px-5 text-sm font-extrabold backdrop-blur-md hover:bg-primary-foreground/20"><Phone className="size-4" aria-hidden="true" /> Call 095607 60150</a>
               </div>
-
-              <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-4 border-t pt-6 sm:grid-cols-4">
+              <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-primary-foreground/15 pt-6 sm:grid-cols-4">
                 {[
                   { icon: BadgeCheck, top: "6+ Years", bottom: "Experience" },
                   { icon: IndianRupee, top: "Transparent", bottom: "Pricing" },
                   { icon: Wrench, top: "All Major", bottom: "Brands" },
                   { icon: Zap, top: "Same-Day", bottom: "Service" },
                 ].map(({ icon: Icon, top, bottom }) => (
-                  <div key={`${top}-${bottom}`} className="flex items-center gap-2.5">
-                    <Icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
-                    <p className="text-xs leading-5 text-muted-foreground">
-                      <strong className="block font-extrabold text-foreground">{top}</strong>{bottom}
-                    </p>
-                  </div>
+                  <div key={top} className="flex items-center gap-2.5"><Icon className="size-5 shrink-0 text-rating" aria-hidden="true" /><p className="text-xs leading-5 text-primary-foreground/60"><strong className="block font-extrabold text-primary-foreground">{top}</strong>{bottom}</p></div>
                 ))}
               </div>
             </div>
-
-            <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-              <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-primary/10 rotate-3" aria-hidden="true" />
-              <div className="relative overflow-hidden rounded-[2rem] bg-navy p-6 text-primary-foreground soft-shadow sm:p-8">
-                <div className="absolute -right-16 -top-16 size-48 rounded-full bg-primary/25 blur-2xl" aria-hidden="true" />
-                <div className="relative flex items-center justify-between gap-3">
-                  <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-primary-foreground/60">Doorstep AC care</p>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success/20 px-2.5 py-1 text-[10px] font-bold text-primary-foreground">
-                    <span className="size-1.5 rounded-full bg-rating" /> Same-day service
-                  </span>
-                </div>
-
-                <div className="relative mx-auto my-8 flex aspect-[1.35] max-w-xs items-center justify-center">
-                  <div className="absolute inset-0 rounded-full border border-primary-foreground/10" />
-                  <div className="absolute inset-7 rounded-full border border-primary-foreground/10" />
-                  <div className="relative flex size-32 items-center justify-center rounded-[2rem] bg-primary text-primary-foreground shadow-2xl shadow-primary/30 sm:size-36">
-                    <AirVent className="size-20" strokeWidth={1.35} aria-hidden="true" />
-                  </div>
-                  <Snowflake className="absolute left-2 top-5 size-8 text-primary-foreground/45" aria-hidden="true" />
-                  <Sparkles className="absolute bottom-5 right-2 size-7 text-rating" aria-hidden="true" />
-                </div>
-
-                <div className="relative grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl border border-primary-foreground/10 bg-primary-foreground/5 p-4">
-                    <p className="font-display text-3xl font-bold tracking-tight">15–20<span className="ml-1 text-sm">min</span></p>
-                    <p className="mt-1 text-xs leading-5 text-primary-foreground/60">Target arrival nearby</p>
-                  </div>
-                  <div className="rounded-2xl border border-primary-foreground/10 bg-primary-foreground/5 p-4">
-                    <p className="font-display text-3xl font-bold tracking-tight">4.8<span className="ml-1 text-rating">★</span></p>
-                    <p className="mt-1 text-xs leading-5 text-primary-foreground/60">706+ Google reviews</p>
-                  </div>
-                </div>
-                <p className="relative mt-5 flex items-center justify-center gap-2 text-center text-xs font-semibold text-primary-foreground/70">
-                  <MapPin className="size-4 text-rating" aria-hidden="true" /> Palam Vihar & nearby Gurugram
-                </p>
-              </div>
-            </div>
           </div>
+          <div className="absolute bottom-6 right-8 hidden items-center gap-3 rounded-2xl border border-primary-foreground/20 bg-navy/65 px-5 py-3 backdrop-blur-md lg:flex"><ShieldCheck className="size-8 text-rating" /><div><p className="text-sm font-extrabold">Expert hands. Lasting comfort.</p><p className="mt-1 text-xs text-primary-foreground/60">Trusted doorstep AC care since 6+ years</p></div></div>
         </section>
 
         <section id="services" className="scroll-mt-32 py-14 sm:py-20">
@@ -357,6 +308,10 @@ function HomePage() {
             <BookingForm services={services} selectedService={selectedService} onServiceChange={setChosenService} />
 
             <aside className="space-y-4 lg:sticky lg:top-28">
+              <div className="relative overflow-hidden rounded-3xl bg-navy card-shadow">
+                <img src={serviceImage.url} alt="Technician inspecting an AC outdoor unit with professional pressure gauges" width={1472} height={1104} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy via-navy/70 to-transparent p-5 pt-16 text-primary-foreground"><p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-rating">Precision in every repair</p><p className="mt-2 font-display text-xl font-bold">The care your AC deserves.</p></div>
+              </div>
               <div className="rounded-3xl bg-navy p-6 text-primary-foreground soft-shadow sm:p-7">
                 <div className="flex size-12 items-center justify-center rounded-2xl bg-rating text-rating-foreground">
                   <Zap className="size-6" aria-hidden="true" />
@@ -404,6 +359,7 @@ function HomePage() {
               </a>
             </div>
 
+            <p className="mt-5 text-xs leading-5 text-muted-foreground">Illustrative customer feedback based on common service experiences. Read verified reviews on Google.</p>
             <div className="mt-8 grid gap-5 lg:grid-cols-[0.75fr_2fr]">
               <div className="flex flex-col justify-center rounded-3xl bg-navy p-7 text-primary-foreground soft-shadow">
                 <div className="flex gap-1 text-rating" aria-label="4.8 out of 5 stars">
@@ -485,7 +441,9 @@ function HomePage() {
           </div>
         </section>
 
-        <section className="bg-primary py-10 text-primary-foreground sm:py-12">
+        <section className="relative isolate overflow-hidden bg-navy py-14 text-primary-foreground sm:py-20">
+          <img src={ctaImage.url} alt="Experienced technician carefully servicing a home air conditioner" width={1792} height={1008} loading="lazy" className="absolute inset-0 -z-20 size-full object-cover object-[70%_center]" />
+          <div className="absolute inset-0 -z-10 bg-navy/75" aria-hidden="true" />
           <div className="section-shell flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-primary-foreground/65">Need AC help today?</p>

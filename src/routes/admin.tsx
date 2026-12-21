@@ -118,7 +118,7 @@ function AdminLogin() {
                 aria-describedby={error ? "owner-pin-error" : "owner-pin-hint"}
               />
             </div>
-            {error ? <p id="owner-pin-error" className="mt-2 text-xs font-semibold text-destructive" role="alert">{error}</p> : <p id="owner-pin-hint" className="mt-2 text-xs text-muted-foreground">First time here? Use the default PIN 2026.</p>}
+            {error ? <p id="owner-pin-error" className="mt-2 text-xs font-semibold text-destructive" role="alert">{error}</p> : <p id="owner-pin-hint" className="mt-2 text-xs text-muted-foreground">Enter the private PIN provided to the shop owner.</p>}
             <button type="submit" disabled={mutation.isPending || pin.length !== 4} className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-extrabold text-primary-foreground disabled:opacity-60">
               {mutation.isPending && <LoaderCircle className="size-4 animate-spin" />} {mutation.isPending ? "Checking PIN…" : "Open Owner Dashboard"}
             </button>
